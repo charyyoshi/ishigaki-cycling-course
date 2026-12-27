@@ -6,7 +6,17 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>石垣島レンタルサイクリング｜ルート作成</title>
-<meta name="description" content="石垣島のレンタルサイクリング用ルート作成。スタート地点・走力・目標時間を選び、見どころをタップすると距離と時間が足されていきます。">
+<meta name="description" content="行きたい場所を選ぶだけで、石垣島めぐりのコースが作れます。距離と時間を計算し、Googleマップで開けます。自転車はもちろん、車での観光にも。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://charyyoshi.github.io/ishigaki-cycling-course/">
+<meta property="og:site_name" content="フルーツの森 吉田ルーム 川平マエタケ店">
+<meta property="og:title" content="石垣島めぐりのコースが作れる｜フルーツの森">
+<meta property="og:description" content="行きたい場所を44地点から選ぶだけ。距離と時間を計算し、Googleマップで開けます。自転車でも、車でも。">
+<meta property="og:image" content="https://charyyoshi.github.io/ishigaki-cycling-course/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{
   --bg:#eef6f4; --surface:#ffffff; --surface2:#e3efec; --ink:#14313a; --muted:#5b737b;
@@ -422,6 +432,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .gmaps-time-now{margin-top:8px;padding-top:8px;border-top:1.5px dashed var(--warn-line)}
 .gmaps-time-now b{font-size:17px}
 .gmaps-time-now small{display:block;font-size:12px}
+.hero-text p.hero-by{font-weight:800;margin-top:8px}
+.gmaps-car{margin-top:6px}
 .home-link{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;margin:0 0 10px;padding:8px 18px;border-radius:999px;
   background:var(--surface);color:var(--sea-deep);border:1.5px solid var(--sea);font-size:14.5px;font-weight:800;text-decoration:none}
 .home-link--bottom{display:flex;justify-content:center;margin:14px 0 6px;padding:13px 18px;font-size:16px;background:#045a7d;color:#fff;border-color:#045a7d}
@@ -451,6 +463,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <div class="hero-text">
       <h1>石垣島レンタルサイクリング</h1>
       <p>行きたい場所を選ぶだけ。①スタート地点 → ②走力 → ③目標時間 → ④行き先 の順に選ぶと、距離と時間がその場で足されていきます。</p>
+      <p class="hero-by">フルーツの森 吉田ルームが作りました。車での観光にもお使いください。</p>
       <div class="hero-badges"><span id="spotCountBadge">見どころ</span><span>写真と説明つき</span><span>距離・時間を自動計算</span><span>Googleマップ連携</span><span>コース保存・ダウンロード</span></div>
     </div>
   </header>
@@ -579,7 +592,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 
   <section class="panel export-panel" id="exportPanel">
     <h3>作ったコースを持ち帰る・保存する</h3>
-    <p class="note">行き先を1つ以上選ぶと使えます。Googleマップで実際の道を確認したり、ファイルでダウンロードしたり、このページに一時保存したりできます。</p>
+    <p class="note">行き先を1つ以上選ぶと使えます。Googleマップで実際の道を確認したり、ファイルでダウンロードしたり、このページに保存したりできます。</p>
     <div class="export-grid">
       <div class="export-group">
         <h4>Googleマップへ</h4>
@@ -606,7 +619,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       </div>
       <div class="export-group">
         <h4>このページに保存</h4>
-        <p>名前を付けて保存すると、このページ上でいつでも呼び戻せます。保存はこの画面を開いている間だけです。閉じたあとも残したいコースは「保存ファイル」をダウンロードしてください。</p>
+        <p>名前を付けて保存すると、このページ上でいつでも呼び戻せます。同じスマホ・パソコンの同じブラウザなら、閉じたあとも残ります。大事なコースや、別の端末でも使いたいコースは「保存ファイル」もダウンロードしてください。</p>
         <div class="save-name-row">
           <input type="text" id="saveNameInput" placeholder="コース名（例：川平のんびり）" maxlength="40" aria-label="保存するコース名">
           <button class="btn" id="saveCourseBtn">保存</button>
@@ -657,7 +670,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     </div>
   </section>
   <a class="home-link home-link--bottom" href="https://www.yoshidaroom.com/%E7%9F%B3%E5%9E%A3%E5%B3%B6%E5%BA%97/" target="_top">← 吉田ルーム 石垣島店のホームページに戻る</a>
-  <footer class="site-footer">石垣島店（川平マエタケ）<br>レンタルサイクリング ルート作成</footer>
+  <footer class="site-footer">このページは、フルーツの森 吉田ルーム 川平マエタケ店（石垣島店）が作りました。</footer>
 </div>
 
 <div class="spot-overlay" id="spotOverlay" hidden>
@@ -886,8 +899,32 @@ var TARGETS=[
 var state = {course:0, startPoi:0, speed:15, reversed:false, mode:"rental", poi:0, progress:0,
              free:{order:[0], roundTrip:true, focus:0, cat:"すべて", targetMin:120}};
 var mapHandle = null;
-// このページ上に保存したコース（画面を開いている間だけ保持。残す場合は保存ファイルをダウンロード）
+// このページに保存したコース
 var savedCourses = [];
+// 保存したコースを、お客様のブラウザに残す（地点は名前で保存し、地点が増減しても対応できるようにする）
+var SAVE_KEY="ishigaki-course-saved-v1";
+function storeSaved(){
+  try{
+    localStorage.setItem(SAVE_KEY,JSON.stringify(savedCourses.slice(0,30).map(function(c){
+      return {name:c.name,spots:c.order.map(function(i){return SPOTS[i].name;}),roundTrip:c.roundTrip,speed:c.speed,targetMin:c.targetMin};
+    })));
+    return true;
+  }catch(e){ return false; }
+}
+function loadSaved(){
+  try{
+    var a=JSON.parse(localStorage.getItem(SAVE_KEY)||"[]");
+    if(!Array.isArray(a)) return;
+    a.forEach(function(d){
+      if(!d || !Array.isArray(d.spots)) return;
+      var order=[];
+      d.spots.forEach(function(n){ for(var i=0;i<SPOTS.length;i++) if(SPOTS[i].name===n && order.indexOf(i)<0){ order.push(i); break; } });
+      if(order.length<2) return;
+      savedCourses.push({name:String(d.name||"保存したコース").slice(0,40),order:order,roundTrip:d.roundTrip!==false,
+        speed:[12,15,20].indexOf(d.speed)>=0?d.speed:15,targetMin:Number(d.targetMin)||0});
+    });
+  }catch(e){}
+}
 
 function hav(a,b){
   var R=6371, dLat=(b[0]-a[0])*Math.PI/180, dLng=(b[1]-a[1])*Math.PI/180;
@@ -935,7 +972,7 @@ var LONG_COURSE_WARN="距離が長いため、E-BIKEの場合はバッテリー�
 // 時速15km（ふつう）で走った場合の時間を添えた注意書き
 function longWarnText(km,stayMin){
   return LONG_COURSE_WARN+"「ふつう」の時速15kmだと、休憩込みで約"+fmtTime(km/15+stayMin/60)+
-    "かかります。初めての方や観光ペースの方には向きません。走る前に必ず店主へご相談ください。";
+    "かかります。初めての方や観光ペースの方には向きません。ご自身の体力と装備に合わせて、無理のない計画で走ってください。";
 }
 
 // 道路に沿った線（via）を持つおすすめルートと、現在の選択が一致するか
@@ -1818,6 +1855,7 @@ function updateExportState(r){
   document.getElementById("gmapsTimeNote").innerHTML=
     "<b>開く前にご確認ください</b>"+
     "<span>Googleマップは<b>車用のルート</b>で開くため、表示される時間は<b>自転車の時間と異なります</b>。時間は、Googleマップを開く前の、このページの時間を参考にしてください。</span>"+
+    "<span class=\"gmaps-car\"><b>車で回る方は、</b>Googleマップに出る時間がそのまま目安になります。於茂登トンネルを避けるのは自転車の安全のためなので、車の方は通っても問題ありません。</span>"+
     (ready ? '<span class="gmaps-time-now">このコースの自転車での時間（目安）<br>走行 <b>約'+fmtTime(rideMin/60)+
       "</b> ／ 休憩込み <b>約"+fmtTime((rideMin+stayMin)/60)+"</b><small>約"+r.total.toFixed(1)+"km・平均 時速"+state.speed+"kmの場合</small></span>" : "");
   var link=document.getElementById("gmapsLink");
@@ -1969,7 +2007,7 @@ function renderSavedList(){
       '<button class="load">このコースにする</button><button class="del">削除</button>';
     div.querySelector(".load").addEventListener("click",function(){ applySavedCourse(c); });
     div.querySelector(".del").addEventListener("click",function(){
-      savedCourses.splice(idx,1); renderSavedList();
+      savedCourses.splice(idx,1); storeSaved(); renderSavedList();
       document.getElementById("exportMsg").textContent="「"+c.name+"」を削除しました。";
     });
     el.appendChild(div);
@@ -2526,9 +2564,10 @@ document.getElementById("dlTxtBtn").addEventListener("click",function(){
 document.getElementById("saveCourseBtn").addEventListener("click",function(){
   var name=courseName();
   savedCourses.unshift(currentCourseData(name));
+  var kept=storeSaved();
   renderSavedList();
   document.getElementById("exportMsg").textContent=
-    "「"+name+"」をこのページに保存しました（画面を開いている間だけ残ります）。";
+    "「"+name+"」を保存しました。"+(kept?"次にこのページを開いたときも残っています。":"この端末では、画面を閉じると消えます。「保存ファイル」をダウンロードしてください。");
 });
 document.getElementById("dlSaveBtn").addEventListener("click",function(){
   var name=courseName();
@@ -2563,7 +2602,7 @@ document.getElementById("importFile").addEventListener("change",function(){
       var target=TARGETS.some(function(t){return t.min===data.targetMin;}) ? data.targetMin : 0;
       var c={name:String(data.name||"読み込んだコース").slice(0,40),order:order,
              roundTrip:data.roundTrip!==false,speed:speed,targetMin:target};
-      savedCourses.unshift(c); renderSavedList();
+      savedCourses.unshift(c); storeSaved(); renderSavedList();
       applySavedCourse(c);
     }catch(e){
       msg.textContent="読み込めませんでした。このページでダウンロードした保存ファイル（.json）を選んでください。";
@@ -2572,6 +2611,7 @@ document.getElementById("importFile").addEventListener("change",function(){
   reader.onerror=function(){ msg.textContent="ファイルを読めませんでした。もう一度お試しください。"; };
   reader.readAsText(file);
 });
+loadSaved();
 renderSavedList();
 document.getElementById("spotCountBadge").textContent="見どころ "+SPOTS.length+"地点";
 renderPresets();
