@@ -415,6 +415,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .export-group p.tunnel-warn{background:var(--warn-bg);color:var(--warn-ink);border:1.5px solid var(--warn-line);
   border-radius:10px;padding:9px 11px;font-weight:800}
 .export-group p.tunnel-warn[hidden]{display:none}
+.gmaps-time{background:var(--warn-bg);color:var(--warn-ink);border:1.5px solid var(--warn-line);border-radius:12px;
+  padding:11px 13px;margin:10px 0;font-size:14px;line-height:1.65}
+.gmaps-time>b{display:block;font-size:15px;margin-bottom:2px}
+.gmaps-time>span{display:block}
+.gmaps-time-now{margin-top:8px;padding-top:8px;border-top:1.5px dashed var(--warn-line)}
+.gmaps-time-now b{font-size:17px}
+.gmaps-time-now small{display:block;font-size:12px}
 .help-btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
 .help-btns .btn{text-decoration:none;text-align:center}
 .embed-open{display:block;margin:0 0 10px;padding:14px 16px;border-radius:14px;background:#045a7d;color:#fff;
@@ -570,7 +577,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <div class="export-grid">
       <div class="export-group">
         <h4>Googleマップへ</h4>
-        <p>選んだ地点を順に通るルートをGoogleマップで開きます。<b>Googleマップは石垣島の自転車ルートに対応していないため、車のルートで開きます。</b>表示される時間は車の時間です。自転車の時間は、このページの目安をご覧ください。自転車の安全のため、於茂登トンネル（県道87号）を避ける経由点を自動で入れています。案内がトンネルの方向を示したときは、従わないでください。</p>
+        <p>選んだ地点を順に通るルートをGoogleマップで開きます。自転車の安全のため、於茂登トンネル（県道87号）を避ける経由点を自動で入れています。案内がトンネルの方向を示したときは、従わないでください。</p>
+        <div class="gmaps-time" id="gmapsTimeNote" role="note"></div>
         <div class="export-btns">
           <a class="btn" id="gmapsLink" href="#" target="_blank" rel="noopener">Googleマップでこのコースを開く</a>
           <button class="btn sub" id="copyGmapsBtn">Googleマップのリンクをコピー</button>
@@ -1761,6 +1769,12 @@ function gmapsUrl(){
 }
 function updateExportState(r){
   var ready=r.pois.length>1;
+  var rideMin=r.total/state.speed*60, stayMin=r.pois.slice(1).reduce(function(t,x){return t+x.poi.stay;},0);
+  document.getElementById("gmapsTimeNote").innerHTML=
+    "<b>開く前にご確認ください</b>"+
+    "<span>Googleマップは<b>車用のルート</b>で開くため、表示される時間は<b>自転車の時間と異なります</b>。時間は、Googleマップを開く前の、このページの時間を参考にしてください。</span>"+
+    (ready ? '<span class="gmaps-time-now">このコースの自転車での時間（目安）<br>走行 <b>約'+fmtTime(rideMin/60)+
+      "</b> ／ 休憩込み <b>約"+fmtTime((rideMin+stayMin)/60)+"</b><small>約"+r.total.toFixed(1)+"km・平均 時速"+state.speed+"kmの場合</small></span>" : "");
   var link=document.getElementById("gmapsLink");
   link.href=ready?gmapsUrl():"#";
   link.classList.toggle("disabled",!ready);
@@ -1813,6 +1827,7 @@ function routeText(r){
   if(r.longWarn) lines.push("","※"+longWarnText(r.total,stayMin));
   lines.push("","※自転車の安全のため、島の中部を横断する於茂登トンネル（県道87号）は案内していません。北部へは島の西側の県道79号（吹通・伊原間湾回り）、東海岸は国道390号を通ってください。");
   lines.push("※困ったとき：吉田ルーム石垣島店 090-3066-8936 ／ 事故・けがは119・110、海の事故は118");
+  if(url) lines.push("※Googleマップは車用のルートで開くため、表示される時間は自転車の時間と異なります。時間は、このメモの時間を参考にしてください。");
   lines.push("※距離・時間は目安です。お店・施設は休業の場合がありますので、出かける前に休みの確認をお願いします。");
   return lines.join(String.fromCharCode(10));
 }
@@ -2445,7 +2460,7 @@ document.getElementById("copyRouteBtn").addEventListener("click",function(){
 });
 document.getElementById("copyGmapsBtn").addEventListener("click",function(){
   copyText(gmapsUrl(),document.getElementById("exportMsg"),
-    "Googleマップのリンクをコピーしました。LINEやメモに貼って共有・保存できます。");
+    "Googleマップのリンクをコピーしました。車用のルートで開くため、時間は自転車と異なります。時間はこのページの目安を参考にしてください。");
 });
 document.getElementById("dlGpxBtn").addEventListener("click",function(){
   downloadFile("ishigaki-course-"+fileStamp()+".gpx",buildGpx(),"application/gpx+xml");
